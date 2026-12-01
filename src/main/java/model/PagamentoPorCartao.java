@@ -6,15 +6,12 @@ public class PagamentoPorCartao implements Pagamento {
 
     @Override
     public void processarPagamento(BigDecimal valor) {
-        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("O valor do pagamento deve ser maior que zero.");
-        }
-
+        validarValor(valor);
         System.out.printf("Pagamento via cartão aprovado. Valor: R$ %.2f%n", valor);
     }
 
     @Override
-    public String getDescricao() {
-        return "Cartão";
+    public FormaPagamento getTipo() {
+        return FormaPagamento.CARTAO;
     }
 }

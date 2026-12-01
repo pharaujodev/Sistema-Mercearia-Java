@@ -1,16 +1,19 @@
 package model;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+@Entity
+@DiscriminatorValue("PESO")
 public class ProdutoPorPeso extends Produto {
 
-    public ProdutoPorPeso(long id, String nome, BigDecimal precoPorKg, BigDecimal estoqueEmKg) {
-        super(id, nome, precoPorKg, estoqueEmKg);
+    protected ProdutoPorPeso() {
     }
 
     public ProdutoPorPeso(String nome, BigDecimal precoPorKg, BigDecimal estoqueEmKg) {
-        this(0, nome, precoPorKg, estoqueEmKg);
+        super(nome, precoPorKg, estoqueEmKg);
     }
 
     @Override

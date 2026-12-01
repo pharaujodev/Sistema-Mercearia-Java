@@ -11,13 +11,7 @@ public class PagamentoPorPix implements Pagamento {
     }
 
     @Override
-    public String getDescricao() {
-        return "PIX";
-    }
-
-    private void validarValor(BigDecimal valor) {
-        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("O valor do pagamento deve ser maior que zero.");
-        }
+    public FormaPagamento getTipo() {
+        return FormaPagamento.PIX;
     }
 }
